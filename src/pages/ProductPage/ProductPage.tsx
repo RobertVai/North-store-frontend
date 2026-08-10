@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import Container from "../../components/common/Container/Container";
 import ProductGallery from "../../components/product/ProductGallery/ProductGallery";
@@ -14,13 +13,6 @@ const ProductPage = () => {
   const product = products.find(
     (currentProduct) => currentProduct.slug === slug,
   );
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, [slug]);
 
   if (!product) {
     return (

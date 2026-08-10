@@ -1,0 +1,50 @@
+.info-page {
+  min-height: 65vh;
+
+  padding-block: var(--spacing-4xl);
+}
+
+.page-eyebrow {
+  margin-bottom: var(--spacing-md);
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.info-page {
+  h1 {
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+  }
+}
+
+.page-description {
+  max-width: 520px;
+
+  margin-top: var(--spacing-xl);
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.7;
+}
+
+.shop-link {
+  display: inline-block;
+
+  margin-top: var(--spacing-xl);
+  padding-bottom: 3px;
+
+  border-bottom: 1px solid currentColor;
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

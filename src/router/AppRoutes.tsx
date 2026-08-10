@@ -12,6 +12,7 @@ import ProductPage from "../pages/ProductPage/ProductPage";
 import RegisterPage from "../pages/RegisterPage/RegisterPage";
 import ShopPage from "../pages/ShopPage/ShopPage";
 import WishlistPage from "../pages/WishlistPage/WishlistPage";
+import InfoPage from "../pages/InfoPage/InfoPage";
 import { routePaths } from "./paths";
 
 const AppRoutes = () => {
@@ -39,6 +40,19 @@ const AppRoutes = () => {
         <Route path={routePaths.orders} element={<OrdersPage />} />
 
         <Route path={routePaths.orderDetails} element={<OrderDetailsPage />} />
+        <Route path={routePaths.delivery} element={<InfoPage />} />
+
+        <Route path={routePaths.returns} element={<InfoPage />} />
+
+        <Route path={routePaths.sizeGuide} element={<InfoPage />} />
+
+        <Route path={routePaths.contact} element={<InfoPage />} />
+
+        <Route path={routePaths.privacy} element={<InfoPage />} />
+
+        <Route path={routePaths.terms} element={<InfoPage />} />
+
+        <Route path={routePaths.cookies} element={<InfoPage />} />
 
         <Route path={routePaths.notFound} element={<NotFoundPage />} />
       </Route>

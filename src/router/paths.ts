@@ -28,6 +28,15 @@ export const paths = {
     orderDetails: (orderId: string) =>
       `/account/orders/${encodeURIComponent(orderId)}`,
   },
+  info: {
+    delivery: "/delivery",
+    returns: "/returns",
+    sizeGuide: "/size-guide",
+    contact: "/contact",
+    privacy: "/privacy",
+    terms: "/terms",
+    cookies: "/cookies",
+  },
 } as const;
 
 export const routePaths = {
@@ -44,6 +53,13 @@ export const routePaths = {
   account: "account",
   orders: "account/orders",
   orderDetails: "account/orders/:orderId",
+  delivery: "delivery",
+  returns: "returns",
+  sizeGuide: "size-guide",
+  contact: "contact",
+  privacy: "privacy",
+  terms: "terms",
+  cookies: "cookies",
 
   notFound: "*",
 } as const;
