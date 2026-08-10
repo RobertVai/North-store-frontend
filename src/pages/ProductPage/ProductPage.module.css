@@ -1,0 +1,142 @@
+.product-page {
+  padding-bottom: var(--spacing-4xl);
+}
+
+.breadcrumbs {
+  padding-block: var(--spacing-lg);
+
+  border-bottom: 1px solid var(--color-border);
+
+  ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-xs);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:not(:last-child)::after {
+      color: var(--color-text-muted);
+
+      content: "/";
+    }
+  }
+
+  a {
+    transition: color var(--transition-fast);
+
+    &:hover {
+      color: var(--color-black);
+    }
+  }
+
+  [aria-current="page"] {
+    color: var(--color-black);
+  }
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(360px, 0.75fr);
+  gap: clamp(40px, 6vw, 100px);
+
+  padding-block: var(--spacing-2xl);
+}
+
+.related-products {
+  padding-top: var(--spacing-4xl);
+  margin-top: var(--spacing-4xl);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.related-header {
+  margin-bottom: var(--spacing-2xl);
+
+  p {
+    margin-bottom: 8px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+}
+
+.product-not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  min-height: 70vh;
+
+  text-align: center;
+
+  > p {
+    margin-bottom: 16px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+
+  a {
+    margin-top: var(--spacing-xl);
+    padding-bottom: 3px;
+
+    border-bottom: 1px solid currentColor;
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 1000px) {
+  .product-layout {
+    grid-template-columns: 1fr;
+
+    gap: var(--spacing-2xl);
+  }
+}
+
+@media (max-width: 640px) {
+  .product-layout {
+    padding-top: var(--spacing-lg);
+  }
+
+  .related-products {
+    padding-top: var(--spacing-3xl);
+    margin-top: var(--spacing-3xl);
+  }
+}

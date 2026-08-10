@@ -14,14 +14,17 @@ export type Product = {
   category: ProductCategory;
   line: ProductLine;
 
+  description: string;
+
   price: number;
   previousPrice?: number;
 
-  image: string;
-  hoverImage?: string;
+  images: string[];
 
   colors: ProductColor[];
   sizes: string[];
+
+  stock: number;
 
   badge?: string;
   isNew?: boolean;

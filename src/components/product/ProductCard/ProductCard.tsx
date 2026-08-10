@@ -15,6 +15,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
   const productPath = paths.product.details(product.slug);
 
+  const mainImage = product.images[0];
+  const hoverImage = product.images[1];
+
   const toggleWishlist = () => {
     setIsWishlisted((previousState) => !previousState);
   };
@@ -29,15 +32,15 @@ const ProductCard = ({ product }: ProductCardProps) => {
         >
           <img
             className={styles["product-image"]}
-            src={product.image}
+            src={mainImage}
             alt={product.name}
             loading="lazy"
           />
 
-          {product.hoverImage && (
+          {hoverImage && (
             <img
               className={styles["hover-image"]}
-              src={product.hoverImage}
+              src={hoverImage}
               alt=""
               loading="lazy"
               aria-hidden="true"
