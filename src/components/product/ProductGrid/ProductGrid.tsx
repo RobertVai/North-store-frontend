@@ -4,11 +4,15 @@ import styles from "./ProductGrid.module.css";
 
 type ProductGridProps = {
   products: Product[];
+  columns?: 3 | 4;
 };
 
-const ProductGrid = ({ products }: ProductGridProps) => {
+const ProductGrid = ({ products, columns = 4 }: ProductGridProps) => {
+  const columnsClass =
+    columns === 3 ? styles["three-columns"] : styles["four-columns"];
+
   return (
-    <div className={styles["product-grid"]}>
+    <div className={`${styles["product-grid"]} ${columnsClass}`}>
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

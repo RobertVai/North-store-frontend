@@ -3,7 +3,7 @@ export const paths = {
 
   shop: {
     root: "/shop",
-    newArrivals: "/shop?sort=newest",
+    newArrivals: "/shop?new=true&sort=newest",
     sneakers: "/shop?category=sneakers",
     clothing: "/shop?category=clothing",
     accessories: "/shop?category=accessories",
