@@ -1,9 +1,13 @@
-import type { Request, Response } from "express";
+import type { RequestHandler } from "express";
+import { prisma } from "../config/database.js";
 
-export const getHealth = (_request: Request, response: Response) => {
+export const getHealth: RequestHandler = async (_request, response) => {
+  await prisma.$queryRaw`SELECT 1`;
+
   response.status(200).json({
     status: "ok",
     service: "north-api",
+    database: "connected",
     timestamp: new Date().toISOString(),
   });
 };
