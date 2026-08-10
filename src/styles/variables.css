@@ -1,0 +1,64 @@
+:root {
+  --color-black: #0a0a0a;
+  --color-white: #ffffff;
+
+  --color-background: #f8f8f7;
+  --color-surface: #ffffff;
+
+  --color-text-primary: #0a0a0a;
+  --color-text-secondary: #666666;
+  --color-text-muted: #8a8a8a;
+
+  --color-border: #d9d9d6;
+  --color-border-dark: #aaaaa6;
+
+  --color-danger: #c8102e;
+
+  --container-width: 1440px;
+  --container-padding: 32px;
+
+  --header-height: 72px;
+
+  --font-family-primary: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+  --font-size-4xl: 4.5rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+
+  --transition-fast: 150ms ease;
+  --transition-default: 250ms ease;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --container-padding: 16px;
+
+    --font-size-3xl: 2.5rem;
+    --font-size-4xl: 3.25rem;
+  }
+}

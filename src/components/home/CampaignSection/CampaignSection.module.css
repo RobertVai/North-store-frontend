@@ -1,0 +1,106 @@
+.campaign-section {
+  position: relative;
+
+  min-height: 760px;
+
+  overflow: hidden;
+
+  color: var(--color-white);
+  background: var(--color-black);
+}
+
+.campaign-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.campaign-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(90deg, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 10%) 70%);
+}
+
+.campaign-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  width: 100%;
+  max-width: var(--container-width);
+  min-height: 760px;
+
+  padding: var(--spacing-4xl) var(--container-padding);
+  margin-inline: auto;
+}
+
+.campaign-eyebrow {
+  margin-bottom: var(--spacing-md);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.campaign-title {
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 0.83;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.campaign-description {
+  max-width: 520px;
+
+  margin-top: var(--spacing-xl);
+
+  color: rgb(255 255 255 / 88%);
+
+  line-height: 1.6;
+}
+
+.campaign-link {
+  align-self: flex-start;
+
+  margin-top: var(--spacing-xl);
+  padding-bottom: 4px;
+
+  border-bottom: 1px solid currentColor;
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  transition: opacity var(--transition-fast);
+
+  &:hover {
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 640px) {
+  .campaign-section,
+  .campaign-content {
+    min-height: 650px;
+  }
+
+  .campaign-overlay {
+    background: linear-gradient(0deg, rgb(0 0 0 / 70%) 0%, rgb(0 0 0 / 8%) 80%);
+  }
+
+  .campaign-content {
+    padding-bottom: var(--spacing-3xl);
+  }
+}
