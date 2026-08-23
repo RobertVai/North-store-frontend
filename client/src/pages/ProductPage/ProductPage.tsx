@@ -1,26 +1,59 @@
 import { Link, useParams } from "react-router";
+
 import Container from "../../components/common/Container/Container";
 import ProductGallery from "../../components/product/ProductGallery/ProductGallery";
 import ProductGrid from "../../components/product/ProductGrid/ProductGrid";
 import ProductPurchasePanel from "../../components/product/ProductPurchasePanel/ProductPurchasePanel";
-import { products } from "../../data/products";
+
+import { useProductQuery } from "../../hooks/queries/useProductQuery";
+import { useProductsQuery } from "../../hooks/queries/useProductsQuery";
+
 import { paths } from "../../router/paths";
+import { ApiError } from "../../services/apiClient";
+
 import styles from "./ProductPage.module.css";
 
 const ProductPage = () => {
-  const { slug } = useParams();
+  const { slug } = useParams<{
+    slug: string;
+  }>();
 
-  const product = products.find(
-    (currentProduct) => currentProduct.slug === slug,
+  const productQuery = useProductQuery(slug);
+
+  const product = productQuery.data;
+
+  const relatedProductsQueryString = product
+    ? `category=${encodeURIComponent(product.category.toLowerCase())}`
+    : "";
+
+  const relatedProductsQuery = useProductsQuery(
+    relatedProductsQueryString,
+    Boolean(product),
   );
 
-  if (!product) {
+  if (productQuery.isPending) {
+    return (
+      <Container>
+        <div className={styles["product-not-found"]} aria-live="polite">
+          <p>NØRTH</p>
+
+          <h1>Loading product</h1>
+        </div>
+      </Container>
+    );
+  }
+
+  if (productQuery.isError) {
+    const isNotFound =
+      productQuery.error instanceof ApiError &&
+      productQuery.error.status === 404;
+
     return (
       <Container>
         <div className={styles["product-not-found"]}>
           <p>NØRTH</p>
 
-          <h1>Product not found</h1>
+          <h1>{isNotFound ? "Product not found" : "Unable to load product"}</h1>
 
           <Link to={paths.shop.root}>Return to shop</Link>
         </div>
@@ -28,12 +61,12 @@ const ProductPage = () => {
     );
   }
 
-  const relatedProducts = products
-    .filter(
-      (relatedProduct) =>
-        relatedProduct.id !== product.id &&
-        relatedProduct.category === product.category,
-    )
+  if (!product) {
+    return null;
+  }
+
+  const relatedProducts = (relatedProductsQuery.data ?? [])
+    .filter((relatedProduct) => relatedProduct.id !== product.id)
     .slice(0, 4);
 
   return (
@@ -54,9 +87,16 @@ const ProductPage = () => {
         </nav>
 
         <div className={styles["product-layout"]}>
-          <ProductGallery images={product.images} productName={product.name} />
+          <ProductGallery
+            key={`gallery-${product.id}`}
+            images={product.images}
+            productName={product.name}
+          />
 
-          <ProductPurchasePanel product={product} />
+          <ProductPurchasePanel
+            key={`purchase-${product.id}`}
+            product={product}
+          />
         </div>
       </Container>
 

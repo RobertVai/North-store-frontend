@@ -1,14 +1,20 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
+
 import Container from "../../components/common/Container/Container";
 import ProductGrid from "../../components/product/ProductGrid/ProductGrid";
 import ShopFilters from "../../components/shop/ShopFilters/ShopFilters";
-import { products } from "../../data/products";
+
+import { useProductsQuery } from "../../hooks/queries/useProductsQuery";
+
 import {
   type ProductSort,
   type ShopCategory,
   useProductFilters,
 } from "../../hooks/useProductFilters";
+
+import type { ProductColor } from "../../types/product";
+
 import styles from "./ShopPage.module.css";
 
 const categories: {
@@ -33,6 +39,21 @@ const categories: {
   },
 ];
 
+const sizeOrder = [
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL",
+  "40",
+  "41",
+  "42",
+  "43",
+  "44",
+  "45",
+  "One Size",
+];
+
 const ShopPage = () => {
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
@@ -47,8 +68,8 @@ const ShopPage = () => {
     isNewOnly,
     activeFilterCount,
 
-    filteredProducts,
-    filterOptions,
+    productsQueryString,
+    filterOptionsQueryString,
 
     setCategory,
     setSortBy,
@@ -59,24 +80,82 @@ const ShopPage = () => {
     toggleLine,
 
     clearAllFilters,
-  } = useProductFilters(products);
+  } = useProductFilters();
+
+  const productsQuery = useProductsQuery(productsQueryString);
+
+  const filterOptionsQuery = useProductsQuery(filterOptionsQueryString);
+
+  const products = productsQuery.data ?? [];
+
+  const filterSourceProducts = filterOptionsQuery.data ?? products;
+
+  const filterOptions = useMemo(() => {
+    const sizes = Array.from(
+      new Set(filterSourceProducts.flatMap((product) => product.sizes)),
+    ).sort((firstSize, secondSize) => {
+      const firstIndex = sizeOrder.indexOf(firstSize);
+
+      const secondIndex = sizeOrder.indexOf(secondSize);
+
+      if (firstIndex === -1 && secondIndex === -1) {
+        return firstSize.localeCompare(secondSize);
+      }
+
+      if (firstIndex === -1) {
+        return 1;
+      }
+
+      if (secondIndex === -1) {
+        return -1;
+      }
+
+      return firstIndex - secondIndex;
+    });
+
+    const colorsMap = new Map<string, ProductColor>();
+
+    filterSourceProducts.forEach((product) => {
+      product.colors.forEach((color) => {
+        colorsMap.set(color.name, color);
+      });
+    });
+
+    const colors = Array.from(colorsMap.values()).sort(
+      (firstColor, secondColor) =>
+        firstColor.name.localeCompare(secondColor.name),
+    );
+
+    const lines = Array.from(
+      new Set(filterSourceProducts.map((product) => product.line)),
+    ).sort();
+
+    return {
+      sizes,
+      colors,
+      lines,
+    };
+  }, [filterSourceProducts]);
 
   const hasActiveFilters = activeFilterCount > 0;
 
   const pageTitle = isNewOnly ? "New arrivals" : "Shop";
 
+  const collectionCount = filterSourceProducts.length;
+
   return (
     <section className={styles["shop-page"]}>
       <Container>
         <header className={styles["shop-header"]}>
-          <p className={styles["shop-eyebrow"]}>Collection / 26</p>
+          <p className={styles["shop-eyebrow"]}>
+            Collection / {collectionCount}
+          </p>
 
           <div className={styles["heading-row"]}>
             <h1>{pageTitle}</h1>
 
             <span>
-              {filteredProducts.length}{" "}
-              {filteredProducts.length === 1 ? "piece" : "pieces"}
+              {products.length} {products.length === 1 ? "piece" : "pieces"}
             </span>
           </div>
         </header>
@@ -135,9 +214,7 @@ const ShopPage = () => {
               {activeFilterCount > 0 && <span>{activeFilterCount}</span>}
             </button>
 
-            <p className={styles["results-count"]}>
-              {filteredProducts.length} results
-            </p>
+            <p className={styles["results-count"]}>{products.length} results</p>
           </div>
 
           <div className={styles["sort-control"]}>
@@ -198,8 +275,28 @@ const ShopPage = () => {
           </aside>
 
           <div className={styles["products-content"]}>
-            {filteredProducts.length > 0 ? (
-              <ProductGrid products={filteredProducts} columns={3} />
+            {productsQuery.isPending ? (
+              <div className={styles["empty-state"]}>
+                <h2>Loading products</h2>
+
+                <p>Loading the latest collection.</p>
+              </div>
+            ) : productsQuery.isError ? (
+              <div className={styles["empty-state"]}>
+                <h2>Unable to load products</h2>
+
+                <p>
+                  {productsQuery.error instanceof Error
+                    ? productsQuery.error.message
+                    : "Something went wrong while loading products."}
+                </p>
+
+                <button type="button" onClick={() => productsQuery.refetch()}>
+                  Try again
+                </button>
+              </div>
+            ) : products.length > 0 ? (
+              <ProductGrid products={products} columns={3} />
             ) : (
               <div className={styles["empty-state"]}>
                 <h2>No products found</h2>

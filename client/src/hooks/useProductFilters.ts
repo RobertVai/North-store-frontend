@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
-import type { Product, ProductColor } from "../types/product";
 
 export type ShopCategory = "all" | "sneakers" | "clothing" | "accessories";
 
@@ -20,22 +19,7 @@ const validSortOptions: ProductSort[] = [
   "price-high",
 ];
 
-const sizeOrder = [
-  "XS",
-  "S",
-  "M",
-  "L",
-  "XL",
-  "40",
-  "41",
-  "42",
-  "43",
-  "44",
-  "45",
-  "One Size",
-];
-
-export const useProductFilters = (products: Product[]) => {
+export const useProductFilters = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const categoryParam = searchParams.get("category");
@@ -53,7 +37,9 @@ export const useProductFilters = (products: Product[]) => {
       : "featured";
 
   const selectedSizes = searchParams.getAll("size");
+
   const selectedColors = searchParams.getAll("color");
+
   const selectedLines = searchParams.getAll("line");
 
   const isNewOnly = searchParams.get("new") === "true";
@@ -61,6 +47,7 @@ export const useProductFilters = (products: Product[]) => {
   const updateSearchParams = (nextParams: URLSearchParams) => {
     setSearchParams(nextParams, {
       replace: true,
+
       state: {
         preventScrollToTop: true,
       },
@@ -69,6 +56,7 @@ export const useProductFilters = (products: Product[]) => {
 
   const updateMultiValue = (key: "size" | "color" | "line", value: string) => {
     const nextParams = new URLSearchParams(searchParams);
+
     const currentValues = nextParams.getAll(key);
 
     nextParams.delete(key);
@@ -138,106 +126,56 @@ export const useProductFilters = (products: Product[]) => {
     updateSearchParams(nextParams);
   };
 
-  const filteredProducts = useMemo(() => {
-    const result = products.filter((product) => {
-      const matchesCategory =
-        category === "all" || product.category.toLowerCase() === category;
+  const productsQueryString = useMemo(() => {
+    const params = new URLSearchParams();
 
-      const matchesSize =
-        selectedSizes.length === 0 ||
-        selectedSizes.some((size) => product.sizes.includes(size));
+    if (category !== "all") {
+      params.set("category", category);
+    }
 
-      const matchesColor =
-        selectedColors.length === 0 ||
-        product.colors.some((color) => selectedColors.includes(color.name));
+    if (sortBy !== "featured") {
+      params.set("sort", sortBy);
+    }
 
-      const matchesLine =
-        selectedLines.length === 0 || selectedLines.includes(product.line);
+    if (isNewOnly) {
+      params.set("new", "true");
+    }
 
-      const matchesNew = !isNewOnly || product.isNew === true;
-
-      return (
-        matchesCategory &&
-        matchesSize &&
-        matchesColor &&
-        matchesLine &&
-        matchesNew
-      );
+    selectedSizes.forEach((size) => {
+      params.append("size", size);
     });
 
-    if (sortBy === "newest") {
-      return [...result].sort(
-        (firstProduct, secondProduct) =>
-          new Date(secondProduct.createdAt).getTime() -
-          new Date(firstProduct.createdAt).getTime(),
-      );
-    }
+    selectedColors.forEach((color) => {
+      params.append("color", color);
+    });
 
-    if (sortBy === "price-low") {
-      return [...result].sort(
-        (firstProduct, secondProduct) =>
-          firstProduct.price - secondProduct.price,
-      );
-    }
+    selectedLines.forEach((line) => {
+      params.append("line", line);
+    });
 
-    if (sortBy === "price-high") {
-      return [...result].sort(
-        (firstProduct, secondProduct) =>
-          secondProduct.price - firstProduct.price,
-      );
-    }
-
-    return result;
+    return params.toString();
   }, [
-    products,
     category,
+    sortBy,
+    isNewOnly,
     selectedSizes,
     selectedColors,
     selectedLines,
-    isNewOnly,
-    sortBy,
   ]);
 
-  const filterOptions = useMemo(() => {
-    const relevantProducts = products.filter((product) => {
-      const matchesCategory =
-        category === "all" || product.category.toLowerCase() === category;
+  const filterOptionsQueryString = useMemo(() => {
+    const params = new URLSearchParams();
 
-      const matchesNew = !isNewOnly || product.isNew === true;
+    if (category !== "all") {
+      params.set("category", category);
+    }
 
-      return matchesCategory && matchesNew;
-    });
+    if (isNewOnly) {
+      params.set("new", "true");
+    }
 
-    const sizes = Array.from(
-      new Set(relevantProducts.flatMap((product) => product.sizes)),
-    ).sort(
-      (firstSize, secondSize) =>
-        sizeOrder.indexOf(firstSize) - sizeOrder.indexOf(secondSize),
-    );
-
-    const colorsMap = new Map<string, ProductColor>();
-
-    relevantProducts.forEach((product) => {
-      product.colors.forEach((color) => {
-        colorsMap.set(color.name, color);
-      });
-    });
-
-    const colors = Array.from(colorsMap.values()).sort(
-      (firstColor, secondColor) =>
-        firstColor.name.localeCompare(secondColor.name),
-    );
-
-    const lines = Array.from(
-      new Set(relevantProducts.map((product) => product.line)),
-    ).sort();
-
-    return {
-      sizes,
-      colors,
-      lines,
-    };
-  }, [products, category, isNewOnly]);
+    return params.toString();
+  }, [category, isNewOnly]);
 
   const activeFilterCount =
     selectedSizes.length +
@@ -256,8 +194,8 @@ export const useProductFilters = (products: Product[]) => {
     isNewOnly,
     activeFilterCount,
 
-    filteredProducts,
-    filterOptions,
+    productsQueryString,
+    filterOptionsQueryString,
 
     setCategory,
     setSortBy,
