@@ -15,6 +15,24 @@ enum ProductLine {
   AXIS
 }
 
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String @id @default(cuid())
+  firstName    String
+  lastName     String
+  email        String @unique
+  passwordHash String
+
+  role Role @default(USER)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model Category {
   id       String    @id @default(cuid())
   name     String
