@@ -1,12 +1,17 @@
 import { Link } from "react-router";
-import { products } from "../../../data/products";
+
+import { useProductsQuery } from "../../../hooks/queries/useProductsQuery";
 import { paths } from "../../../router/paths";
+
 import Container from "../../common/Container/Container";
 import ProductGrid from "../../product/ProductGrid/ProductGrid";
+
 import styles from "./NewArrivalsSection.module.css";
 
 const NewArrivalsSection = () => {
-  const newArrivals = products.filter((product) => product.isNew).slice(0, 4);
+  const productsQuery = useProductsQuery("new=true&sort=newest");
+
+  const newArrivals = (productsQuery.data ?? []).slice(0, 4);
 
   return (
     <section
@@ -37,7 +42,21 @@ const NewArrivalsSection = () => {
           </div>
         </div>
 
-        <ProductGrid products={newArrivals} />
+        {productsQuery.isPending ? (
+          <p className={styles["section-description"]} aria-live="polite">
+            Loading new arrivals...
+          </p>
+        ) : productsQuery.isError ? (
+          <p className={styles["section-description"]} role="alert">
+            Unable to load new arrivals.
+          </p>
+        ) : newArrivals.length > 0 ? (
+          <ProductGrid products={newArrivals} />
+        ) : (
+          <p className={styles["section-description"]}>
+            No new arrivals available.
+          </p>
+        )}
       </Container>
     </section>
   );
