@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 
@@ -9,11 +9,13 @@ import { useLoginMutation } from "../../hooks/mutations/useLoginMutation";
 import { loginSchema, type LoginFormData } from "../../schemas/authSchema";
 
 import { paths } from "../../router/paths";
+import { getAuthReturnPath } from "../../utils/getAuthReturnPath";
 
 import styles from "../../styles/auth-form.module.css";
 
 const LoginPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const loginMutation = useLoginMutation();
 
@@ -34,11 +36,10 @@ const LoginPage = () => {
     try {
       await loginMutation.mutateAsync(data);
 
-      navigate(paths.account.root);
-    } catch {
-      // Mutation state displays
-      // the API error below.
-    }
+      navigate(getAuthReturnPath(location.state), {
+        replace: true,
+      });
+    } catch {}
   };
 
   const serverError =
@@ -107,7 +108,10 @@ const LoginPage = () => {
       </form>
 
       <p className={styles["auth-switch"]}>
-        New to NØRTH? <Link to={paths.auth.register}>Create account</Link>
+        New to NØRTH?{" "}
+        <Link to={paths.auth.register} state={location.state}>
+          Create account
+        </Link>
       </p>
     </AuthLayout>
   );

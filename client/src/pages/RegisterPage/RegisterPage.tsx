@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 
@@ -12,11 +12,13 @@ import {
 } from "../../schemas/authSchema";
 
 import { paths } from "../../router/paths";
+import { getAuthReturnPath } from "../../utils/getAuthReturnPath";
 
 import styles from "../../styles/auth-form.module.css";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const registerMutation = useRegisterMutation();
 
@@ -40,7 +42,9 @@ const RegisterPage = () => {
     try {
       await registerMutation.mutateAsync(data);
 
-      navigate(paths.account.root);
+      navigate(getAuthReturnPath(location.state), {
+        replace: true,
+      });
     } catch {
       // Mutation state displays
       // the API error below.
@@ -174,7 +178,10 @@ const RegisterPage = () => {
       </form>
 
       <p className={styles["auth-switch"]}>
-        Already have an account? <Link to={paths.auth.login}>Sign in</Link>
+        Already have an account?{" "}
+        <Link to={paths.auth.login} state={location.state}>
+          Sign in
+        </Link>
       </p>
     </AuthLayout>
   );

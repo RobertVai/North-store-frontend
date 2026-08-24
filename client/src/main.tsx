@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 import App from "./App";
+import ShopProvider from "./context/ShopProvider";
 import { queryClient } from "./config/queryClient";
 
 import "./styles/global.css";
@@ -12,7 +13,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <App />
+        <ShopProvider>
+          <App />
+        </ShopProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

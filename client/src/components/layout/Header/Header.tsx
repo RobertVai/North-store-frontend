@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { useShop } from "../../../hooks/useShop";
 import { paths } from "../../../router/paths";
 import Container from "../../common/Container/Container";
 import styles from "./Header.module.css";
@@ -26,6 +27,8 @@ const navigationItems = [
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { cartCount, wishlistCount } = useShop();
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -56,6 +59,7 @@ const Header = () => {
 
     return () => {
       document.body.classList.remove("menu-open");
+
       document.removeEventListener("keydown", handleKeyDown);
 
       menuButtonRef.current?.focus();
@@ -113,9 +117,15 @@ const Header = () => {
             <Link
               className={styles["action-button"]}
               to={paths.wishlist}
-              aria-label="Wishlist"
+              aria-label={`Wishlist, ${wishlistCount} items`}
             >
               <Heart aria-hidden="true" />
+
+              {wishlistCount > 0 && (
+                <span className={styles["cart-count"]} aria-hidden="true">
+                  {wishlistCount}
+                </span>
+              )}
             </Link>
 
             <Link
@@ -126,20 +136,19 @@ const Header = () => {
               <UserRound aria-hidden="true" />
             </Link>
 
-            <button
+            <Link
               className={styles["action-button"]}
-              type="button"
-              aria-label="Open shopping cart"
+              to="/cart"
+              aria-label={`Shopping cart, ${cartCount} items`}
             >
               <ShoppingBag aria-hidden="true" />
 
-              <span
-                className={styles["cart-count"]}
-                aria-label="0 items in cart"
-              >
-                0
-              </span>
-            </button>
+              {cartCount > 0 && (
+                <span className={styles["cart-count"]} aria-hidden="true">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
           </div>
         </div>
       </Container>
@@ -212,6 +221,12 @@ const Header = () => {
 
           <Link to={paths.wishlist} onClick={closeMenu}>
             Wishlist
+            {wishlistCount > 0 ? ` (${wishlistCount})` : ""}
+          </Link>
+
+          <Link to="/cart" onClick={closeMenu}>
+            Cart
+            {cartCount > 0 ? ` (${cartCount})` : ""}
           </Link>
         </div>
       </aside>

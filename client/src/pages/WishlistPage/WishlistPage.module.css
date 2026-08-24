@@ -1,0 +1,130 @@
+.wishlist-page {
+  padding-block: var(--spacing-3xl) var(--spacing-4xl);
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+
+  padding-bottom: var(--spacing-xl);
+
+  border-bottom: 1px solid var(--color-border);
+
+  h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 10px;
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.header-side {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 10px;
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+
+  button {
+    padding-bottom: 3px;
+
+    border-bottom: 1px solid currentColor;
+
+    color: var(--color-black);
+
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    transition: opacity var(--transition-fast);
+
+    &:hover {
+      opacity: 0.55;
+    }
+  }
+}
+
+.product-section {
+  padding-top: var(--spacing-2xl);
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  min-height: 60vh;
+
+  text-align: center;
+
+  h1 {
+    max-width: 800px;
+
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+
+  > p:not(.eyebrow) {
+    max-width: 430px;
+
+    margin-top: var(--spacing-lg);
+
+    color: var(--color-text-secondary);
+
+    line-height: 1.7;
+  }
+}
+
+.shop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 50px;
+  padding-inline: 28px;
+  margin-top: var(--spacing-xl);
+
+  color: var(--color-white);
+  background: var(--color-black);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .wishlist-page {
+    padding-top: var(--spacing-2xl);
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-side {
+    align-items: flex-start;
+  }
+}

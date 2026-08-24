@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Heart, Minus, Plus } from "lucide-react";
+import { useShop } from "../../../hooks/useShop";
 import type { Product } from "../../../types/product";
 import { formatPrice } from "../../../utils/formatPrice";
 import styles from "./ProductPurchasePanel.module.css";
@@ -9,6 +10,8 @@ type ProductPurchasePanelProps = {
 };
 
 const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
+  const { addToCart, toggleWishlist, isInWishlist } = useShop();
+
   const [selectedColor, setSelectedColor] = useState(
     product.colors[0]?.name ?? "",
   );
@@ -17,9 +20,9 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
 
   const [quantity, setQuantity] = useState(1);
 
-  const [isWishlisted, setIsWishlisted] = useState(false);
-
   const [message, setMessage] = useState("");
+
+  const isWishlisted = isInWishlist(product.id);
 
   const isOneSizeProduct =
     product.sizes.length === 1 && product.sizes[0] === "One Size";
@@ -37,14 +40,29 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
   };
 
   const handleAddToCart = () => {
+    if (product.stock <= 0) {
+      setMessage("This product is currently out of stock.");
+      return;
+    }
+
+    if (!selectedColor) {
+      setMessage("Please select a color.");
+      return;
+    }
+
     if (!effectiveSize) {
       setMessage("Please select a size.");
       return;
     }
 
-    setMessage(
-      `${product.name} added to cart. Cart integration will be connected next.`,
-    );
+    addToCart({
+      product,
+      color: selectedColor,
+      size: effectiveSize,
+      quantity,
+    });
+
+    setMessage(`${product.name} added to cart.`);
   };
 
   return (
@@ -67,7 +85,7 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
               : `Add ${product.name} to wishlist`
           }
           aria-pressed={isWishlisted}
-          onClick={() => setIsWishlisted((previousState) => !previousState)}
+          onClick={() => toggleWishlist(product)}
         >
           <Heart
             aria-hidden="true"
@@ -108,7 +126,10 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
               type="button"
               aria-label={`Select ${color.name}`}
               aria-pressed={selectedColor === color.name}
-              onClick={() => setSelectedColor(color.name)}
+              onClick={() => {
+                setSelectedColor(color.name);
+                setMessage("");
+              }}
             >
               <span
                 style={{
@@ -138,7 +159,10 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
               key={size}
               type="button"
               aria-pressed={effectiveSize === size}
-              onClick={() => setSelectedSize(size)}
+              onClick={() => {
+                setSelectedSize(size);
+                setMessage("");
+              }}
             >
               {size}
             </button>
@@ -147,7 +171,9 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
       </fieldset>
 
       <div className={styles["stock-status"]}>
-        {product.stock <= 5 ? (
+        {product.stock <= 0 ? (
+          <p>Out of stock</p>
+        ) : product.stock <= 5 ? (
           <p>Only {product.stock} left</p>
         ) : (
           <p>In stock</p>
@@ -172,7 +198,7 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
           <button
             type="button"
             aria-label="Increase quantity"
-            disabled={quantity >= product.stock}
+            disabled={product.stock <= 0 || quantity >= product.stock}
             onClick={increaseQuantity}
           >
             <Plus aria-hidden="true" />
@@ -184,8 +210,9 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
         className={styles["add-to-cart-button"]}
         type="button"
         onClick={handleAddToCart}
+        disabled={product.stock <= 0}
       >
-        Add to cart
+        {product.stock <= 0 ? "Out of stock" : "Add to cart"}
       </button>
 
       <div className={styles["form-message"]} aria-live="polite">

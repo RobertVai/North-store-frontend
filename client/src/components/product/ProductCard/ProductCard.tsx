@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { Heart } from "lucide-react";
 import { Link } from "react-router";
+import { useShop } from "../../../hooks/useShop";
 import { paths } from "../../../router/paths";
 import type { Product } from "../../../types/product";
 import { formatPrice } from "../../../utils/formatPrice";
@@ -11,16 +11,14 @@ type ProductCardProps = {
 };
 
 const ProductCard = ({ product }: ProductCardProps) => {
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const { toggleWishlist, isInWishlist } = useShop();
+
+  const isWishlisted = isInWishlist(product.id);
 
   const productPath = paths.product.details(product.slug);
 
   const mainImage = product.images[0];
   const hoverImage = product.images[1];
-
-  const toggleWishlist = () => {
-    setIsWishlisted((previousState) => !previousState);
-  };
 
   return (
     <article className={styles["product-card"]}>
@@ -63,7 +61,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
               : `Add ${product.name} to wishlist`
           }
           aria-pressed={isWishlisted}
-          onClick={toggleWishlist}
+          onClick={() => toggleWishlist(product)}
         >
           <Heart
             aria-hidden="true"
