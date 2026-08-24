@@ -33,6 +33,7 @@ const CartPage = () => {
   }
 
   const hasFreeDelivery = subtotal >= 150;
+  const shipping = hasFreeDelivery ? 0 : 9.9;
 
   return (
     <main className={styles["cart-page"]}>
@@ -136,7 +137,9 @@ const CartPage = () => {
             <div className={styles["summary-row"]}>
               <span>Delivery</span>
 
-              <span>{hasFreeDelivery ? "Free" : "Calculated at checkout"}</span>
+              <span>
+                {hasFreeDelivery ? "Free" : formatPrice(shipping)}
+              </span>
             </div>
 
             {!hasFreeDelivery && (
@@ -148,10 +151,10 @@ const CartPage = () => {
             <div className={`${styles["summary-row"]} ${styles.total}`}>
               <span>Estimated total</span>
 
-              <strong>{formatPrice(subtotal)}</strong>
+              <strong>{formatPrice(subtotal + shipping)}</strong>
             </div>
 
-            <Link className={styles["checkout-button"]} to="/checkout">
+            <Link className={styles["checkout-button"]} to={paths.checkout}>
               Proceed to checkout
             </Link>
 

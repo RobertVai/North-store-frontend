@@ -78,6 +78,10 @@ const AccountPage = () => {
                 <dd>{user.email}</dd>
               </div>
             </dl>
+
+            <Link className={styles["orders-link"]} to={paths.account.orders}>
+              View order history
+            </Link>
           </div>
 
           <button

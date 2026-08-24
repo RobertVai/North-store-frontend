@@ -1,7 +1,10 @@
 export const formatPrice = (price: number) => {
+  const hasFraction = !Number.isInteger(price);
+
   return new Intl.NumberFormat("en-IE", {
     style: "currency",
     currency: "EUR",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: hasFraction ? 2 : 0,
+    maximumFractionDigits: 2,
   }).format(price);
 };

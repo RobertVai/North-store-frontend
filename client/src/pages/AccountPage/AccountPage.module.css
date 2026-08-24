@@ -87,6 +87,20 @@
   text-transform: uppercase;
 }
 
+.orders-link {
+  display: inline-block;
+
+  margin-top: var(--spacing-lg);
+  padding-bottom: 3px;
+
+  border-bottom: 1px solid currentColor;
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .account-state {
   display: flex;
   align-items: center;
