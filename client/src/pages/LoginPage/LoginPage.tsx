@@ -39,7 +39,9 @@ const LoginPage = () => {
       navigate(getAuthReturnPath(location.state), {
         replace: true,
       });
-    } catch {}
+    } catch {
+      // The mutation error is displayed below the form.
+    }
   };
 
   const serverError =

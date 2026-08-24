@@ -31,7 +31,9 @@ const writeStorageArray = <T>(key: string, value: T[]) => {
 
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {}
+  } catch {
+    // Storage can be unavailable in restricted browser contexts.
+  }
 };
 
 export const readCartItems = () => readStorageArray<CartItem>(CART_STORAGE_KEY);

@@ -65,6 +65,8 @@ const AppRoutes = () => {
 
         <Route path={routePaths.terms} element={<InfoPage />} />
 
+        <Route path={routePaths.cookies} element={<InfoPage />} />
+
         <Route path={routePaths.notFound} element={<NotFoundPage />} />
       </Route>
     </Routes>

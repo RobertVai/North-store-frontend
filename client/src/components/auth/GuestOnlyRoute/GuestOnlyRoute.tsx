@@ -12,6 +12,10 @@ const GuestOnlyRoute = () => {
     return <AuthRouteStatus message="Checking your account..." />;
   }
 
+  if (currentUserQuery.isError) {
+    return <AuthRouteStatus message="Unable to verify your account." isError />;
+  }
+
   if (currentUserQuery.data) {
     return <Navigate to={paths.account.root} replace />;
   }
