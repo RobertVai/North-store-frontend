@@ -44,6 +44,8 @@ export const useProductFilters = () => {
 
   const isNewOnly = searchParams.get("new") === "true";
 
+  const searchTerm = searchParams.get("search")?.trim() ?? "";
+
   const updateSearchParams = (nextParams: URLSearchParams) => {
     setSearchParams(nextParams, {
       replace: true,
@@ -114,6 +116,14 @@ export const useProductFilters = () => {
     updateSearchParams(nextParams);
   };
 
+  const clearSearch = () => {
+    const nextParams = new URLSearchParams(searchParams);
+
+    nextParams.delete("search");
+
+    updateSearchParams(nextParams);
+  };
+
   const clearAllFilters = () => {
     const nextParams = new URLSearchParams(searchParams);
 
@@ -141,6 +151,10 @@ export const useProductFilters = () => {
       params.set("new", "true");
     }
 
+    if (searchTerm) {
+      params.set("search", searchTerm);
+    }
+
     selectedSizes.forEach((size) => {
       params.append("size", size);
     });
@@ -158,6 +172,7 @@ export const useProductFilters = () => {
     category,
     sortBy,
     isNewOnly,
+    searchTerm,
     selectedSizes,
     selectedColors,
     selectedLines,
@@ -174,8 +189,12 @@ export const useProductFilters = () => {
       params.set("new", "true");
     }
 
+    if (searchTerm) {
+      params.set("search", searchTerm);
+    }
+
     return params.toString();
-  }, [category, isNewOnly]);
+  }, [category, isNewOnly, searchTerm]);
 
   const activeFilterCount =
     selectedSizes.length +
@@ -192,6 +211,7 @@ export const useProductFilters = () => {
     selectedLines,
 
     isNewOnly,
+    searchTerm,
     activeFilterCount,
 
     productsQueryString,
@@ -200,6 +220,7 @@ export const useProductFilters = () => {
     setCategory,
     setSortBy,
     setNewOnly,
+    clearSearch,
 
     toggleSize: (size: string) => updateMultiValue("size", size),
 

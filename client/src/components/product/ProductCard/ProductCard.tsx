@@ -24,7 +24,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
     <article className={styles["product-card"]}>
       <div className={styles["image-wrapper"]}>
         <Link
-          className={styles["image-link"]}
+          className={`${styles["image-link"]} ${
+            product.category === "Sneakers"
+              ? styles["image-link-contained"]
+              : ""
+          }`}
           to={productPath}
           aria-label={`View ${product.name}`}
         >

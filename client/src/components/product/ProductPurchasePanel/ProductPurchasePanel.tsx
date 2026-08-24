@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { Heart, Minus, Plus } from "lucide-react";
+import { Check, ChevronDown, Heart, Minus, Plus, Ruler } from "lucide-react";
+import { Link } from "react-router";
+import { getProductContent } from "../../../content/productContent";
 import { useShop } from "../../../hooks/useShop";
+import { paths } from "../../../router/paths";
 import type { Product } from "../../../types/product";
 import { formatPrice } from "../../../utils/formatPrice";
 import styles from "./ProductPurchasePanel.module.css";
@@ -15,18 +18,14 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
   const [selectedColor, setSelectedColor] = useState(
     product.colors[0]?.name ?? "",
   );
-
   const [selectedSize, setSelectedSize] = useState("");
-
   const [quantity, setQuantity] = useState(1);
-
   const [message, setMessage] = useState("");
 
   const isWishlisted = isInWishlist(product.id);
-
+  const productContent = getProductContent(product);
   const isOneSizeProduct =
     product.sizes.length === 1 && product.sizes[0] === "One Size";
-
   const effectiveSize = isOneSizeProduct ? "One Size" : selectedSize;
 
   const increaseQuantity = () => {
@@ -67,32 +66,11 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
 
   return (
     <div className={styles["purchase-panel"]}>
-      <div className={styles["product-heading"]}>
-        <div>
-          <p className={styles["product-line"]}>NØRTH / {product.line}</p>
+      <p className={styles["product-line"]}>
+        NØRTH Labs · {product.category}
+      </p>
 
-          <h1 className={styles["product-name"]}>{product.name}</h1>
-        </div>
-
-        <button
-          className={`${styles["wishlist-button"]} ${
-            isWishlisted ? styles["wishlist-button-active"] : ""
-          }`}
-          type="button"
-          aria-label={
-            isWishlisted
-              ? `Remove ${product.name} from wishlist`
-              : `Add ${product.name} to wishlist`
-          }
-          aria-pressed={isWishlisted}
-          onClick={() => toggleWishlist(product)}
-        >
-          <Heart
-            aria-hidden="true"
-            fill={isWishlisted ? "currentColor" : "none"}
-          />
-        </button>
-      </div>
+      <h1 className={styles["product-name"]}>{product.name}</h1>
 
       <div className={styles["price-wrapper"]}>
         {product.previousPrice && (
@@ -108,10 +86,26 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
 
       <p className={styles.description}>{product.description}</p>
 
+      <div
+        className={`${styles["stock-status"]} ${
+          product.stock <= 0 ? styles["stock-status-empty"] : ""
+        }`}
+      >
+        {product.stock > 0 && <Check aria-hidden="true" />}
+
+        <span>
+          {product.stock <= 0
+            ? "Out of stock"
+            : product.stock <= 5
+              ? `Limited stock · ${product.stock} units`
+              : "In stock · Ready to dispatch"}
+        </span>
+      </div>
+
       <fieldset className={styles["option-group"]}>
-        <legend>
-          Color
-          <span>{selectedColor}</span>
+        <legend className={styles["option-heading"]}>
+          <span className={styles["option-label"]}>Color</span>
+          <span className={styles["option-value"]}>{selectedColor}</span>
         </legend>
 
         <div className={styles["color-options"]}>
@@ -145,9 +139,22 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
       </fieldset>
 
       <fieldset className={styles["option-group"]}>
-        <legend>
-          Size
-          {!isOneSizeProduct && selectedSize && <span>{selectedSize}</span>}
+        <legend
+          className={`${styles["option-heading"]} ${styles["size-heading"]}`}
+        >
+          <span className={styles["option-label"]}>
+            Size
+            {!isOneSizeProduct && selectedSize && (
+              <span className={styles["option-value"]}>{selectedSize}</span>
+            )}
+          </span>
+
+          {!isOneSizeProduct && (
+            <Link to={paths.info.sizeGuide}>
+              <Ruler aria-hidden="true" />
+              Size guide
+            </Link>
+          )}
         </legend>
 
         <div className={styles["size-options"]}>
@@ -170,20 +177,12 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
         </div>
       </fieldset>
 
-      <div className={styles["stock-status"]}>
-        {product.stock <= 0 ? (
-          <p>Out of stock</p>
-        ) : product.stock <= 5 ? (
-          <p>Only {product.stock} left</p>
-        ) : (
-          <p>In stock</p>
-        )}
-      </div>
-
-      <div className={styles["quantity-section"]}>
-        <span>Quantity</span>
-
-        <div className={styles["quantity-control"]}>
+      <div className={styles["action-row"]}>
+        <div
+          className={styles["quantity-control"]}
+          role="group"
+          aria-label="Quantity"
+        >
           <button
             type="button"
             aria-label="Decrease quantity"
@@ -204,38 +203,88 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
             <Plus aria-hidden="true" />
           </button>
         </div>
-      </div>
 
-      <button
-        className={styles["add-to-cart-button"]}
-        type="button"
-        onClick={handleAddToCart}
-        disabled={product.stock <= 0}
-      >
-        {product.stock <= 0 ? "Out of stock" : "Add to cart"}
-      </button>
+        <button
+          className={styles["add-to-cart-button"]}
+          type="button"
+          onClick={handleAddToCart}
+          disabled={product.stock <= 0}
+        >
+          {product.stock <= 0 ? "Out of stock" : "Add to cart"}
+        </button>
+
+        <button
+          className={`${styles["wishlist-button"]} ${
+            isWishlisted ? styles["wishlist-button-active"] : ""
+          }`}
+          type="button"
+          aria-label={
+            isWishlisted
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
+          }
+          aria-pressed={isWishlisted}
+          onClick={() => toggleWishlist(product)}
+        >
+          <Heart
+            aria-hidden="true"
+            fill={isWishlisted ? "currentColor" : "none"}
+          />
+        </button>
+      </div>
 
       <div className={styles["form-message"]} aria-live="polite">
         {message}
       </div>
 
-      <div className={styles["product-services"]}>
-        <div>
-          <h2>Delivery</h2>
-          <p>Free EU delivery on orders over €150.</p>
-        </div>
+      <div className={styles["product-accordions"]}>
+        <details open>
+          <summary>
+            <span>Product details</span>
+            <ChevronDown aria-hidden="true" />
+          </summary>
 
-        <div>
-          <h2>Returns</h2>
-          <p>Returns accepted within 30 days of delivery.</p>
-        </div>
+          <div className={styles["accordion-content"]}>
+            <p>{productContent.introduction}</p>
 
-        <div>
-          <h2>Secure checkout</h2>
-          <p>
-            Payments are processed securely through trusted payment providers.
-          </p>
-        </div>
+            <ul>
+              {productContent.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>Delivery</span>
+            <ChevronDown aria-hidden="true" />
+          </summary>
+
+          <div className={styles["accordion-content"]}>
+            <p>
+              Free EU delivery from €150. Orders below the threshold ship for
+              €9.90 and include tracking.
+            </p>
+
+            <Link to={paths.info.delivery}>Read delivery information</Link>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>Returns &amp; care</span>
+            <ChevronDown aria-hidden="true" />
+          </summary>
+
+          <div className={styles["accordion-content"]}>
+            <p>
+              Unworn items can be returned within 30 days. {productContent.care}
+            </p>
+
+            <Link to={paths.info.returns}>Read the returns policy</Link>
+          </div>
+        </details>
       </div>
     </div>
   );

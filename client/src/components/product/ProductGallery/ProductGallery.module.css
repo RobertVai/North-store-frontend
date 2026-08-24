@@ -5,7 +5,7 @@
 .main-image-wrapper {
   overflow: hidden;
 
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
 
   background: #efefed;
 }
@@ -14,46 +14,5 @@
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
-}
-
-.thumbnail-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-
-  margin-top: 8px;
-}
-
-.thumbnail-button {
-  overflow: hidden;
-
-  aspect-ratio: 4 / 5;
-
-  border: 1px solid transparent;
-
-  background: #efefed;
-
-  opacity: 0.6;
-
-  transition:
-    border-color var(--transition-fast),
-    opacity var(--transition-fast);
-
-  &:hover {
-    opacity: 1;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-  }
-}
-
-.thumbnail-button-active {
-  border-color: var(--color-black);
-
-  opacity: 1;
+  object-fit: contain;
 }

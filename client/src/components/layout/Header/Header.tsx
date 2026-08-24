@@ -4,6 +4,7 @@ import { Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { useShop } from "../../../hooks/useShop";
 import { paths } from "../../../router/paths";
 import Container from "../../common/Container/Container";
+import SearchPanel from "../SearchPanel/SearchPanel";
 import styles from "./Header.module.css";
 
 const navigationItems = [
@@ -27,18 +28,34 @@ const navigationItems = [
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const { cartCount, wishlistCount } = useShop();
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
 
   const openMenu = () => {
+    setIsSearchOpen(false);
     setIsMenuOpen(true);
   };
 
   const closeMenu = () => {
     setIsMenuOpen(false);
+  };
+
+  const openSearch = () => {
+    setIsMenuOpen(false);
+    setIsSearchOpen(true);
+  };
+
+  const closeSearch = () => {
+    setIsSearchOpen(false);
+
+    requestAnimationFrame(() => {
+      searchButtonRef.current?.focus();
+    });
   };
 
   useEffect(() => {
@@ -55,6 +72,8 @@ const Header = () => {
     document.body.classList.add("menu-open");
     document.addEventListener("keydown", handleKeyDown);
 
+    const menuButton = menuButtonRef.current;
+
     closeButtonRef.current?.focus();
 
     return () => {
@@ -62,7 +81,7 @@ const Header = () => {
 
       document.removeEventListener("keydown", handleKeyDown);
 
-      menuButtonRef.current?.focus();
+      menuButton?.focus();
     };
   }, [isMenuOpen]);
 
@@ -107,9 +126,13 @@ const Header = () => {
 
           <div className={styles["header-actions"]}>
             <button
+              ref={searchButtonRef}
               className={styles["action-button"]}
               type="button"
               aria-label="Search"
+              aria-expanded={isSearchOpen}
+              aria-controls="site-search"
+              onClick={openSearch}
             >
               <Search aria-hidden="true" />
             </button>
@@ -153,6 +176,8 @@ const Header = () => {
         </div>
       </Container>
 
+      <SearchPanel isOpen={isSearchOpen} onClose={closeSearch} />
+
       <div
         className={`${styles.overlay} ${
           isMenuOpen ? styles["overlay-visible"] : ""
@@ -190,6 +215,16 @@ const Header = () => {
 
         <nav aria-label="Mobile navigation">
           <ul className={styles["mobile-navigation-list"]}>
+            <li>
+              <button
+                className={styles["mobile-navigation-link"]}
+                type="button"
+                onClick={openSearch}
+              >
+                Search
+              </button>
+            </li>
+
             {navigationItems.map((item) => (
               <li key={item.label}>
                 <Link

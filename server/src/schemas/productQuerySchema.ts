@@ -25,6 +25,8 @@ const productLineArraySchema = z.preprocess((value) => {
 }, z.array(productLineSchema));
 
 export const productQuerySchema = z.object({
+  search: z.string().trim().min(1).max(100).optional(),
+
   category: z.enum(["sneakers", "clothing", "accessories"]).optional(),
 
   sort: z

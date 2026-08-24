@@ -38,10 +38,11 @@
 }
 
 .logo {
-  font-size: 1.6rem;
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-display);
+  font-size: 1.8rem;
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
 }
 
 .desktop-navigation {
@@ -51,7 +52,7 @@
 .navigation-list {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 34px;
 }
 
 .navigation-link {
@@ -59,8 +60,11 @@
 
   padding-block: 8px;
 
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-primary);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .navigation-link::after {
@@ -210,9 +214,10 @@
 }
 
 .mobile-menu-logo {
-  font-size: 1.5rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.05em;
+  font-family: var(--font-family-display);
+  font-size: 1.7rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.025em;
 }
 
 .close-menu-button {
@@ -238,12 +243,14 @@
 .mobile-navigation-link {
   display: block;
 
+  width: 100%;
   padding-block: 15px;
 
   border-bottom: 1px solid var(--color-border);
 
   font-size: 1.25rem;
   font-weight: var(--font-weight-medium);
+  text-align: left;
 }
 
 .mobile-menu-footer {
@@ -301,7 +308,7 @@
   }
 
   .logo {
-    font-size: 1.4rem;
+    font-size: 1.55rem;
   }
 
   .mobile-menu-header {

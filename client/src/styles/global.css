@@ -24,10 +24,15 @@ body {
   background: var(--color-background);
 
   -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
 body.menu-open {
+  overflow: hidden;
+}
+
+body.search-open {
   overflow: hidden;
 }
 
@@ -92,6 +97,10 @@ h5,
 h6,
 p {
   margin: 0;
+}
+
+h1 {
+  font-family: var(--font-family-display);
 }
 
 input,

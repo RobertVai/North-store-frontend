@@ -22,7 +22,7 @@ const categories: {
   value: ShopCategory;
 }[] = [
   {
-    label: "All",
+    label: "Shop all",
     value: "all",
   },
   {
@@ -38,6 +38,13 @@ const categories: {
     value: "accessories",
   },
 ];
+
+const categoryTitles: Record<ShopCategory, string> = {
+  all: "Shop",
+  sneakers: "Sneakers",
+  clothing: "Clothing",
+  accessories: "Accessories",
+};
 
 const sizeOrder = [
   "XS",
@@ -66,6 +73,7 @@ const ShopPage = () => {
     selectedLines,
 
     isNewOnly,
+    searchTerm,
     activeFilterCount,
 
     productsQueryString,
@@ -74,6 +82,7 @@ const ShopPage = () => {
     setCategory,
     setSortBy,
     setNewOnly,
+    clearSearch,
 
     toggleSize,
     toggleColor,
@@ -139,9 +148,9 @@ const ShopPage = () => {
 
   const hasActiveFilters = activeFilterCount > 0;
 
-  const pageTitle = isNewOnly ? "New arrivals" : "Shop";
-
   const collectionCount = filterSourceProducts.length;
+
+  const pageTitle = searchTerm ? "Search" : categoryTitles[category];
 
   return (
     <section className={styles["shop-page"]}>
@@ -183,6 +192,19 @@ const ShopPage = () => {
             ))}
           </ul>
         </nav>
+
+        {searchTerm && (
+          <div className={styles["search-summary"]} aria-live="polite">
+            <p>
+              Results for <strong>“{searchTerm}”</strong>
+            </p>
+
+            <button type="button" onClick={clearSearch}>
+              Clear search
+              <X aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
         {isNewOnly && (
           <div className={styles["active-collection"]}>
@@ -301,10 +323,17 @@ const ShopPage = () => {
               <div className={styles["empty-state"]}>
                 <h2>No products found</h2>
 
-                <p>Try changing or removing some of your filters.</p>
+                <p>
+                  {searchTerm
+                    ? `No products matched “${searchTerm}”. Try another search.`
+                    : "Try changing or removing some of your filters."}
+                </p>
 
-                <button type="button" onClick={clearAllFilters}>
-                  Clear filters
+                <button
+                  type="button"
+                  onClick={searchTerm ? clearSearch : clearAllFilters}
+                >
+                  {searchTerm ? "Clear search" : "Clear filters"}
                 </button>
               </div>
             )}

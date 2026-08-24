@@ -1,18 +1,23 @@
+import { Headphones, RotateCcw, Truck } from "lucide-react";
 import Container from "../../common/Container/Container";
 import styles from "./BenefitsSection.module.css";
 
 const benefits = [
   {
+    icon: Truck,
     title: "Free EU delivery",
-    description: "Free delivery on orders over €150.",
+    description:
+      "Complimentary delivery from €150, with tracking on every order.",
   },
   {
+    icon: RotateCcw,
     title: "30-day returns",
-    description: "Simple returns within 30 days of delivery.",
+    description: "Return unworn pieces within 30 days of delivery.",
   },
   {
-    title: "Secure checkout",
-    description: "Protected payments through trusted payment providers.",
+    icon: Headphones,
+    title: "Product support",
+    description: "Sizing, care and demo-order guidance from the NØRTH team.",
   },
 ];
 
@@ -24,15 +29,21 @@ const BenefitsSection = () => {
     >
       <Container>
         <ul className={styles["benefits-grid"]}>
-          {benefits.map((benefit) => (
-            <li className={styles["benefit-item"]} key={benefit.title}>
-              <h2 className={styles["benefit-title"]}>{benefit.title}</h2>
+          {benefits.map((benefit) => {
+            const Icon = benefit.icon;
 
-              <p className={styles["benefit-description"]}>
-                {benefit.description}
-              </p>
-            </li>
-          ))}
+            return (
+              <li className={styles["benefit-item"]} key={benefit.title}>
+                <Icon aria-hidden="true" />
+
+                <h2 className={styles["benefit-title"]}>{benefit.title}</h2>
+
+                <p className={styles["benefit-description"]}>
+                  {benefit.description}
+                </p>
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </section>

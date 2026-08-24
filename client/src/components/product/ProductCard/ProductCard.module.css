@@ -15,7 +15,7 @@
 
   display: block;
 
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
 
   overflow: hidden;
 }
@@ -39,6 +39,13 @@
   opacity: 0;
 }
 
+.image-link-contained {
+  .product-image,
+  .hover-image {
+    object-fit: contain;
+  }
+}
+
 .image-wrapper:hover {
   .product-image {
     transform: scale(1.015);
@@ -47,6 +54,10 @@
   .hover-image {
     opacity: 1;
   }
+}
+
+.image-wrapper:hover .image-link-contained .product-image {
+  transform: none;
 }
 
 .product-badge {

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import Container from "../../components/common/Container/Container";
 import ProductGallery from "../../components/product/ProductGallery/ProductGallery";
 import ProductGrid from "../../components/product/ProductGrid/ProductGrid";
+import ProductInformation from "../../components/product/ProductInformation/ProductInformation";
 import ProductPurchasePanel from "../../components/product/ProductPurchasePanel/ProductPurchasePanel";
 
 import { useProductQuery } from "../../hooks/queries/useProductQuery";
@@ -98,6 +99,8 @@ const ProductPage = () => {
             product={product}
           />
         </div>
+
+        <ProductInformation product={product} />
       </Container>
 
       {relatedProducts.length > 0 && (

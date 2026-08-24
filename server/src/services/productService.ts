@@ -148,6 +148,48 @@ export const getProducts = async (query: ProductQuery) => {
     isActive: true,
   };
 
+  if (query.search) {
+    where.OR = [
+      {
+        name: {
+          contains: query.search,
+          mode: "insensitive",
+        },
+      },
+      {
+        description: {
+          contains: query.search,
+          mode: "insensitive",
+        },
+      },
+      {
+        slug: {
+          contains: query.search,
+          mode: "insensitive",
+        },
+      },
+      {
+        category: {
+          name: {
+            contains: query.search,
+            mode: "insensitive",
+          },
+        },
+      },
+      {
+        variants: {
+          some: {
+            isActive: true,
+            colorName: {
+              contains: query.search,
+              mode: "insensitive",
+            },
+          },
+        },
+      },
+    ];
+  }
+
   if (query.category) {
     where.category = {
       slug: query.category,

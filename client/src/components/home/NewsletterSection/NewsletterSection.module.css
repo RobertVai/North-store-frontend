@@ -25,6 +25,7 @@
 }
 
 .newsletter-title {
+  font-family: var(--font-family-display);
   font-size: clamp(3.5rem, 7vw, 7rem);
   font-weight: var(--font-weight-medium);
   line-height: 0.9;

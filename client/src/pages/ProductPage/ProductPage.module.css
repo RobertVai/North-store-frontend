@@ -45,17 +45,14 @@
 
 .product-layout {
   display: grid;
-  grid-template-columns:
-    minmax(0, 1.25fr)
-    minmax(360px, 0.75fr);
-  gap: clamp(40px, 6vw, 100px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
+  gap: clamp(40px, 5vw, 80px);
 
-  padding-block: var(--spacing-2xl);
+  padding-block: var(--spacing-2xl) clamp(72px, 9vw, 128px);
 }
 
 .related-products {
-  padding-top: var(--spacing-4xl);
-  margin-top: var(--spacing-4xl);
+  padding-top: clamp(64px, 8vw, 112px);
 
   border-top: 1px solid var(--color-border);
 }
@@ -74,6 +71,7 @@
   }
 
   h2 {
+    font-family: var(--font-family-display);
     font-size: clamp(2.5rem, 5vw, 5rem);
     font-weight: var(--font-weight-medium);
     line-height: 1;

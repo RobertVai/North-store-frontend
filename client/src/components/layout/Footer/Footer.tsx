@@ -173,9 +173,6 @@ const Footer = () => {
         </nav>
       </div>
 
-      <div className={styles["footer-wordmark"]} aria-hidden="true">
-        NØRTH
-      </div>
     </footer>
   );
 };
