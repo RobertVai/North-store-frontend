@@ -1,3 +1,5 @@
+const proxyPathParameter = "_northApiPath";
+
 const requestHeadersToRemove = ["connection", "content-length", "host"];
 
 const responseHeadersToRemove = [
@@ -30,23 +32,38 @@ const getRailwayBackendOrigin = () => {
   return backendUrl.origin;
 };
 
-const createProxyErrorResponse = () =>
+const createErrorResponse = (message: string, status: number) =>
   Response.json(
     {
       error: {
-        message: "The store service is temporarily unavailable.",
+        message,
       },
     },
     {
-      status: 502,
+      status,
     },
   );
 
 const proxyRequest = async (request: Request) => {
   try {
     const requestUrl = new URL(request.url);
-    const apiPath = requestUrl.pathname.slice("/api".length);
-    const backendUrl = new URL(`/api${apiPath}${requestUrl.search}`, getRailwayBackendOrigin());
+    const apiPath = requestUrl.searchParams.get(proxyPathParameter);
+
+    if (!apiPath) {
+      return createErrorResponse("API route not found.", 404);
+    }
+
+    requestUrl.searchParams.delete(proxyPathParameter);
+
+    const encodedApiPath = apiPath
+      .split("/")
+      .filter(Boolean)
+      .map(encodeURIComponent)
+      .join("/");
+    const backendUrl = new URL(
+      `/api/${encodedApiPath}${requestUrl.search}`,
+      getRailwayBackendOrigin(),
+    );
     const headers = new Headers(request.headers);
 
     for (const headerName of requestHeadersToRemove) {
@@ -81,7 +98,10 @@ const proxyRequest = async (request: Request) => {
 
     console.error(`API proxy request failed: ${errorName}.`);
 
-    return createProxyErrorResponse();
+    return createErrorResponse(
+      "The store service is temporarily unavailable.",
+      502,
+    );
   }
 };
 

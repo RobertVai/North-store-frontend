@@ -32,6 +32,14 @@ app.use(
 
 app.use(cookieParser());
 
+app.get("/", (_request, response) => {
+  response.status(200).json({
+    status: "ok",
+    service: "north-api",
+    health: "/api/health",
+  });
+});
+
 app.use("/api", apiRouter);
 
 app.use(notFoundHandler);
