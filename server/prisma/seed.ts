@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client.js";
+import { productImageUrls } from "./productImages.js";
 
 type SeedProductLine = "CORE" | "TRANSIT" | "FIELD" | "STUDIO" | "AXIS";
 
@@ -328,6 +329,11 @@ const seedCategories = async () => {
 const seedProducts = async () => {
   for (const product of products) {
     const variants = createVariants(product);
+    const imageUrl = productImageUrls[product.slug];
+
+    if (!imageUrl) {
+      throw new Error(`Image URL is missing for product "${product.slug}".`);
+    }
 
     const productData = {
       name: product.name,
@@ -358,7 +364,7 @@ const seedProducts = async () => {
           deleteMany: {},
           create: [
             {
-              url: "/images/product-placeholder.svg",
+              url: imageUrl,
               altText: product.name,
               position: 0,
             },
@@ -378,7 +384,7 @@ const seedProducts = async () => {
         images: {
           create: [
             {
-              url: "/images/product-placeholder.svg",
+              url: imageUrl,
               altText: product.name,
               position: 0,
             },

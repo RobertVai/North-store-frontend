@@ -13,6 +13,10 @@ const app = express();
 
 app.disable("x-powered-by");
 
+if (env.isProduction) {
+  app.set("trust proxy", 1);
+}
+
 app.use(
   cors({
     origin: env.clientUrl,
@@ -20,7 +24,11 @@ app.use(
   }),
 );
 
-app.use(express.json());
+app.use(
+  express.json({
+    limit: "100kb",
+  }),
+);
 
 app.use(cookieParser());
 

@@ -9,11 +9,13 @@ const sevenDays = 7 * 24 * 60 * 60 * 1000;
 const cookieOptions: CookieOptions = {
   httpOnly: true,
 
-  secure: env.nodeEnv === "production",
+  secure: env.isProduction,
 
-  sameSite: env.nodeEnv === "production" ? "none" : "lax",
+  sameSite: "lax",
 
-  path: "/",
+  path: "/api",
+
+  priority: "high",
 };
 
 export const setAuthCookie = (response: Response, token: string) => {

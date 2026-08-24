@@ -1,0 +1,18 @@
+export const productImageUrls: Record<string, string> = {
+  "vector-runner": "/images/products/vector-runner.jpg",
+  "axis-runner": "/images/products/axis-runner.jpg",
+  "terrain-low": "/images/products/terrain-low.jpg",
+  "relay-sneaker": "/images/products/relay-sneaker.jpg",
+  "transit-hoodie": "/images/products/transit-hoodie.jpg",
+  "core-overshirt": "/images/products/core-overshirt.jpg",
+  "form-tee": "/images/products/form-tee.jpg",
+  "field-shell": "/images/products/field-shell.jpg",
+  "studio-crew": "/images/products/studio-crew.jpg",
+  "layer-long-sleeve": "/images/products/layer-long-sleeve.jpg",
+  "north-track-pant": "/images/products/track-pant.jpg",
+  "technical-vest": "/images/products/technical-vest.jpg",
+  "utility-crossbody": "/images/products/utility-crossbody.jpg",
+  "ridge-cap": "/images/products/ridge-cap.jpg",
+  "transit-beanie": "/images/products/transit-beanie.jpg",
+  "frame-tote": "/images/products/frame-tote.jpg",
+};

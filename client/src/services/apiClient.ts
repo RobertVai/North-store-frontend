@@ -4,11 +4,7 @@ type ApiErrorResponse = {
   };
 };
 
-const apiUrl = import.meta.env.VITE_API_URL;
-
-if (!apiUrl) {
-  throw new Error("VITE_API_URL is required.");
-}
+const apiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/$/, "") || "/api";
 
 export class ApiError extends Error {
   status: number;
