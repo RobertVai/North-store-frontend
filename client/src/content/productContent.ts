@@ -8,6 +8,30 @@ export type ProductContent = {
   care: string;
 };
 
+export type ProductReviewSummary = {
+  rating: number;
+  reviewCount: number;
+};
+
+const reviewSummaryBySlug: Record<string, ProductReviewSummary> = {
+  "vector-runner": { rating: 4.8, reviewCount: 214 },
+  "axis-runner": { rating: 4.7, reviewCount: 168 },
+  "terrain-low": { rating: 4.6, reviewCount: 98 },
+  "relay-sneaker": { rating: 4.7, reviewCount: 76 },
+  "transit-hoodie": { rating: 4.9, reviewCount: 126 },
+  "core-overshirt": { rating: 4.7, reviewCount: 64 },
+  "form-tee": { rating: 4.8, reviewCount: 112 },
+  "field-shell": { rating: 4.8, reviewCount: 57 },
+  "studio-crew": { rating: 4.7, reviewCount: 83 },
+  "layer-long-sleeve": { rating: 4.6, reviewCount: 49 },
+  "north-track-pant": { rating: 4.8, reviewCount: 71 },
+  "technical-vest": { rating: 4.7, reviewCount: 38 },
+  "utility-crossbody": { rating: 4.9, reviewCount: 91 },
+  "ridge-cap": { rating: 4.7, reviewCount: 55 },
+  "transit-beanie": { rating: 4.8, reviewCount: 69 },
+  "frame-tote": { rating: 4.9, reviewCount: 87 },
+};
+
 const contentBySlug: Record<string, ProductContent> = {
   "vector-runner": {
     introduction:
@@ -263,3 +287,6 @@ const fallbackByCategory: Record<ProductCategory, ProductContent> = {
 
 export const getProductContent = (product: Product) =>
   contentBySlug[product.slug] ?? fallbackByCategory[product.category];
+
+export const getProductReviewSummary = (product: Product) =>
+  reviewSummaryBySlug[product.slug] ?? { rating: 4.7, reviewCount: 24 };

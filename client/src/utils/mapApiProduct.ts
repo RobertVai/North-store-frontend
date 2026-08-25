@@ -18,6 +18,7 @@ export const mapApiProduct = (product: ApiProduct): Product => {
     images: product.images,
     colors: product.colors,
     sizes: product.sizes,
+    variants: product.variants,
     stock: product.stock,
 
     ...(product.badge !== null && {

@@ -1,7 +1,18 @@
 import { useState } from "react";
-import { Check, ChevronDown, Heart, Minus, Plus, Ruler } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  Heart,
+  Minus,
+  Plus,
+  Ruler,
+  Star,
+} from "lucide-react";
 import { Link } from "react-router";
-import { getProductContent } from "../../../content/productContent";
+import {
+  getProductContent,
+  getProductReviewSummary,
+} from "../../../content/productContent";
 import { useShop } from "../../../hooks/useShop";
 import { paths } from "../../../router/paths";
 import type { Product } from "../../../types/product";
@@ -24,13 +35,31 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
 
   const isWishlisted = isInWishlist(product.id);
   const productContent = getProductContent(product);
+  const reviewSummary = getProductReviewSummary(product);
+  const discountPercentage =
+    product.previousPrice && product.previousPrice > product.price
+      ? Math.round(
+          ((product.previousPrice - product.price) / product.previousPrice) *
+            100,
+        )
+      : null;
   const isOneSizeProduct =
     product.sizes.length === 1 && product.sizes[0] === "One Size";
   const effectiveSize = isOneSizeProduct ? "One Size" : selectedSize;
+  const getVariantStock = (color: string, size: string) =>
+    product.variants
+      .filter(
+        (variant) => variant.color.name === color && variant.size === size,
+      )
+      .reduce((totalStock, variant) => totalStock + variant.stock, 0);
+  const selectedVariantStock =
+    selectedColor && effectiveSize && product.variants.length > 0
+      ? getVariantStock(selectedColor, effectiveSize)
+      : product.stock;
 
   const increaseQuantity = () => {
     setQuantity((previousQuantity) =>
-      Math.min(previousQuantity + 1, product.stock),
+      Math.min(previousQuantity + 1, selectedVariantStock),
     );
   };
 
@@ -54,6 +83,16 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
       return;
     }
 
+    if (selectedVariantStock <= 0) {
+      setMessage("This color and size combination is currently out of stock.");
+      return;
+    }
+
+    if (quantity > selectedVariantStock) {
+      setMessage(`Only ${selectedVariantStock} units are currently available.`);
+      return;
+    }
+
     addToCart({
       product,
       color: selectedColor,
@@ -73,15 +112,40 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
       <h1 className={styles["product-name"]}>{product.name}</h1>
 
       <div className={styles["price-wrapper"]}>
+        <span
+          className={`${styles["current-price"]} ${
+            discountPercentage ? styles["sale-price"] : ""
+          }`}
+        >
+          {formatPrice(product.price)}
+        </span>
+
         {product.previousPrice && (
           <span className={styles["previous-price"]}>
             {formatPrice(product.previousPrice)}
           </span>
         )}
 
-        <span className={styles["current-price"]}>
-          {formatPrice(product.price)}
+        {discountPercentage && (
+          <span className={styles["discount-badge"]}>
+            &minus;{discountPercentage}%
+          </span>
+        )}
+      </div>
+
+      <div
+        className={styles["review-summary"]}
+        aria-label={`${reviewSummary.rating} out of 5 stars, ${reviewSummary.reviewCount} reviews`}
+      >
+        <span className={styles["review-stars"]} aria-hidden="true">
+          {Array.from({ length: 5 }, (_, index) => (
+            <Star key={index} fill="currentColor" />
+          ))}
         </span>
+
+        <span>{reviewSummary.rating.toFixed(1)}</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>{reviewSummary.reviewCount} reviews</span>
       </div>
 
       <p className={styles.description}>{product.description}</p>
@@ -89,6 +153,10 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
       <div
         className={`${styles["stock-status"]} ${
           product.stock <= 0 ? styles["stock-status-empty"] : ""
+        } ${
+          product.stock > 0 && product.stock <= 5
+            ? styles["stock-status-limited"]
+            : ""
         }`}
       >
         {product.stock > 0 && <Check aria-hidden="true" />}
@@ -122,6 +190,15 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
               aria-pressed={selectedColor === color.name}
               onClick={() => {
                 setSelectedColor(color.name);
+
+                if (
+                  selectedSize &&
+                  getVariantStock(color.name, selectedSize) <= 0
+                ) {
+                  setSelectedSize("");
+                  setQuantity(1);
+                }
+
                 setMessage("");
               }}
             >
@@ -165,9 +242,19 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
               }`}
               key={size}
               type="button"
+              disabled={
+                product.variants.length > 0 &&
+                getVariantStock(selectedColor, size) <= 0
+              }
               aria-pressed={effectiveSize === size}
               onClick={() => {
                 setSelectedSize(size);
+                setQuantity((previousQuantity) =>
+                  Math.min(
+                    previousQuantity,
+                    Math.max(getVariantStock(selectedColor, size), 1),
+                  ),
+                );
                 setMessage("");
               }}
             >
@@ -197,7 +284,9 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
           <button
             type="button"
             aria-label="Increase quantity"
-            disabled={product.stock <= 0 || quantity >= product.stock}
+            disabled={
+              product.stock <= 0 || quantity >= selectedVariantStock
+            }
             onClick={increaseQuantity}
           >
             <Plus aria-hidden="true" />
@@ -238,7 +327,7 @@ const ProductPurchasePanel = ({ product }: ProductPurchasePanelProps) => {
       </div>
 
       <div className={styles["product-accordions"]}>
-        <details open>
+        <details>
           <summary>
             <span>Product details</span>
             <ChevronDown aria-hidden="true" />

@@ -7,6 +7,14 @@ export type ProductColor = {
   hex: string;
 };
 
+export type ProductVariant = {
+  id: string;
+  sku: string;
+  size: string;
+  color: ProductColor;
+  stock: number;
+};
+
 export type Product = {
   id: string;
   name: string;
@@ -23,6 +31,7 @@ export type Product = {
 
   colors: ProductColor[];
   sizes: string[];
+  variants: ProductVariant[];
 
   stock: number;
 
